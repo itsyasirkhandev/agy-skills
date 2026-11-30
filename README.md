@@ -2,7 +2,7 @@
 
 # agy-skills
 
-This repository stores the 15 global skills installed for Google Antigravity in `~/.gemini/config/skills/`. Each folder contains a `SKILL.md` instruction file along with any supporting scripts, guides, or reference docs that the skill uses.
+This repository stores the 15 global skills installed for Google Antigravity in `~/.gemini/config/skills/` and the global [AGENTS.md](instructions/AGENTS.md) rules file in [instructions](instructions/). Each skill folder contains a `SKILL.md` instruction file along with any supporting scripts, guides, or reference docs that the skill uses.
 
 Antigravity reads each skill's name and description at session startup and loads the full instructions when a coding, UI design, copywriting, testing, or GitHub task matches.
 
@@ -10,15 +10,28 @@ Antigravity reads each skill's name and description at session startup and loads
 
 Antigravity discovers machine-wide skills in `~/.gemini/config/skills/` and project-scoped skills in `.agents/skills/` at a repository root. Project skills take precedence when both define the same name.
 
-Clone this repository and copy all 15 skill folders into your global skills directory:
+Clone this repository and copy the 15 skill folders into your global skills directory, excluding `instructions/`:
 
 ```bash
 git clone https://github.com/itsyasirkhandev/agy-skills.git
 mkdir -p ~/.gemini/config/skills
-cp -r agy-skills/*/ ~/.gemini/config/skills/
+for dir in agy-skills/*/; do
+  [ "$(basename "$dir")" = "instructions" ] && continue
+  cp -r "$dir" ~/.gemini/config/skills/
+done
 ```
 
 To install a single skill instead, copy its entire directory rather than `SKILL.md` alone. Several skills read sibling directories such as `references/`, `scripts/`, `guides/`, or `evals/` at runtime.
+
+## Global instructions
+
+[instructions/AGENTS.md](instructions/AGENTS.md) holds the global `AGENTS.md` rules for Antigravity. Copy it to `~/.gemini/config/AGENTS.md` and `~/.gemini/AGENTS.md` to apply these rules across every workspace:
+
+```bash
+mkdir -p ~/.gemini/config
+cp agy-skills/instructions/AGENTS.md ~/.gemini/config/AGENTS.md
+ln -sf ~/.gemini/config/AGENTS.md ~/.gemini/AGENTS.md
+```
 
 ## Included skills
 
